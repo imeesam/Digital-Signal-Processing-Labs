@@ -1,0 +1,31 @@
+corelation just check similartities b/w signal
+
+cross corelation measure similartities b/w x(n) and y(n)
+
+auto corelation meaurse similartities by shifted version of itself 
+
+corelation helps in finding out periodic signals in noisy enviorments by its repitive nature 
+
+Correlation is a powerful tool to detect periodicity or similarities in signals, even in the presence of noise, making it useful in signal analysis and communications.
+
+AWGN is noise realated to air noise
+
+xcorr(x,y) for computing autocorealtion and cross corelation.
+
+----------------------------------------------------------------------------------------------------
+defined frequency, time indices N = 0:99,
+n =100 samples,
+define lag for corelation with the help of m ---------------> m = -(n-1):(n-1) or 0:n+n-2
+
+create signal using time indices x = sin (2*pi*fs*N)
+then take corelation of signal and plot x with respect to samples and corelation with respect to lag 
+
+next step is to add noise 
+first of all sllect snr 
+then calculate power of signal through variennc,---------> pow_sign = var(x)
+then calculate nosie power respected to snr, -------------> noise_pow = pow_sign / 10^(snr/10)
+then calculate noise , ----------> noise = sqrt(noise_pow) * randn(size(x))
+add this noise to signal, -----------> noisy_signal = noise + x
+
+
+then take corelation of noisy signal and plot noisy_signal with respect to samples and corelation of noisy_signal with respect to lag 

@@ -1,0 +1,33 @@
+dft converts time domain signal to feq domain 
+
+magnitude analyzer shows the amplitudeod prev h 
+
+sb sy phely audio ko read karo auidoread() function sy then wo do data provide kary ka amp and sampling rat 
+[audiosignal , samplingrate] = auidoread(noisy.m)
+
+then apny length of audio signal ko store krwanay h for time indices 
+n = 0:length(audiosignal)-1;
+
+then tone freq ko define karo 
+tonefreq =  10000 within in NYq freq
+
+store auido signal in a component 
+y =  audio signal 
+
+now to create tone signal
+tonesignal = cos(2*pi*tonefreq/samplingrate *n)
+x = tonesignal + y
+
+taking fft of x signal 
+x_fft = fft(x)
+then taking its lengthas well
+x_len = length(x)
+
+taking magnitude absoulte of that x_fft
+x_abs = abs(x_fft)
+now calculating the frequency deviuation 
+x_freq = 0:x_len * samplingrate/x_len 
+
+now plotting it to only nyquist frequency
+
+plot(x_freq(0:x_len/2),x_abs(0:x_len/2))

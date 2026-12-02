@@ -1,0 +1,34 @@
+desgin FIR filters lpf , hpf , bpf,bsf
+having impluse response finite hota dont have side lobes ,means power consumption will be save 
+always  stable , no poles and linear phase
+
+desgin filer using window method 
+
+fs = 8000
+fc = 1200
+t = 0:1/fs:1
+N=64
+
+wn = fc/(fs/2)   this help for the fir1() function b/z it needed normalised frequency
+
+fir1() use window method to create  filter its parameter are order and normalised frequency
+b = fir1(N,wn,'low') --->  specify here if it low or high , band pass , band stop
+
+[h,w] = freqz(b,1,N,fs)    frequencyresponse of filter
+plot(w,abs(h))   -----> poltting the magnitude response of filter 
+xlim([0 fs/2])   -----> if you want to limit the plot to nyquist only use 
+now plot pole zero plot 
+
+[b,a] = eqtflength(b,1)
+it just ensure that numerator and denoimator have same length , usally fir dont have feed back so a =1 restv will be 0.....
+then convert this tf to zp using  (it convert transfer func num and den to zeros , poles and gain )
+[z,p,k] = tf2zp(b,a)
+zplane(b,a)
+
+
+this was for low pass 
+for high pass filter ------> b = fir1(N,wn,'high')
+for band pass ------------> create two normalised freq then 
+b = fir1(N,[wn1 wn2])
+for band stop ------------->  create two normalised freq then
+b = fir1(N,[wn1 wn2], 'stop')

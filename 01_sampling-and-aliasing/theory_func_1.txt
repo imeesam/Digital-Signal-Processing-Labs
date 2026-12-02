@@ -1,0 +1,42 @@
+plotiing a CTS function need , frequency, a x axis , and obv y as well
+
+use function like --> sin(2* pi * f * t)  for CTS and F must be frequency
+
+t is x axis you can define it like --> t = 0:0.0001:1 (start , step , end)
+
+use --> plot() to plot CTS signal and put first x axis (t) and then y (amp-signal)
+
+----------------------------------------------------------------------------------------
+
+plotting a DTS requires Sampling Freq , DTS vector , frequency 
+
+use function same like it but use samling frequency in time axis like this the step must becomes the --> 1/fs
+or directly define the axis like this n = 0:99 and include sampling in signal ---> sin(2* pi * f/fs * n)
+
+use --> stem() to plot DTS signals and put first x axis (n) and then y (amp-signal)
+
+------------------------------------------------------------------------------------------
+
+every loop and conditional statement has end key word to terminate the condition or loop
+
+for i = 1:length(xyz)
+    f_s = lpc(i)
+    if lol>lo2
+        fprintf('%s(for string) , %d (for number)', lpc{i} , lol)  -------> use for printing function
+    end 
+end
+
+disp('') -------> also use to display on command window
+
+---------------------------------------------------------------------------------------------------
+
+if you want to extract a even or odd signal u can use the same concept use in (start , step , stop) 
+first specify the axis for even signal, 
+ne = 0:2:99;
+then extract signal from orginal like this
+yn = xn(0:2:end)
+
+----------------------------------------------------------------------------------------------------
+figure is used to create a new window to display the digrams
+----------------------------------------------------------------------------------------------------
+aliasing ocuurs at if fs<fn

@@ -1,0 +1,26 @@
+convolution combine 2 sequences , they satisfied property commutative , associative , distribuitive.
+----------------------------------------------------------------------------------------------------
+
+convolution krwaty waqat apny sb sb sy phely ussky element ko define krna h in form square brackets then 
+h_n =[3, 2, 1, -2, 1, 0, -4, 0, 3];
+----------------------------------------------------------------------------------------------------
+
+uska jo bhi zero point h ussy define krna h 
+h_o = 1;
+----------------------------------------------------------------------------------------------------
+
+or phir x axis define krty waqt ussy zero point ko minus krwnana h 
+x_t = (1:length(x_n)) - x_o;
+----------------------------------------------------------------------------------------------------
+
+convolution do signals ky darmean horha h toh final signal y(n) ki length define krni hogyi wo hum dono 
+singals ky first elemnt ko pick kryengye then  add ky colon  laga kr dono signals ky last elemnnt ko bhi add kryenge
+
+y_t = x_t(1) + h_t(1) : x_t(end) + h_t(end);
+-----------------------------------------------------------------------------------------------------
+
+conv() is  the function to convlute b/w too signals  
+-----------------------------------------------------------------------------------------------------
+
+subplot work without bracket and with no colon just add 
+-----------------------------------------------------------------------------------------------------

@@ -1,0 +1,32 @@
+lab _8_A
+
+you have to just show relationship b/w CTFT and laplace {Stable Systems: Poles lie in the left half of the s-plane.
+Unstable Systems: Poles in the right half of the s-plane.}
+
+(laplace & CTFT) & (z-trans & DTFT)
+
+in both, define systems numerator and denoimnator 
+num =[]
+den = []
+
+then conveert this into trasfer function using tf()
+sys = tf(num,den)
+
+now using digital filter's commmand 
+H = dfilt.df1(num,den) 
+
+using this to directly find the the sys is  fir or iir
+
+now for  laplace and z transform mostly thing is common 
+isfir(sys)
+isstable(sys)
+bode(sys)
+figure
+
+now the diffrence is 
+
+pzmap(sys) in z transform
+sgrid
+
+rlocus(sys) in laplace
+impule(sys) in  laplce

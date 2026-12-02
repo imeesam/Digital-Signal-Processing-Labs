@@ -1,0 +1,42 @@
+in this you to perform circular convolution and then prove it with fft method
+
+circular convolution method combine signals and use in period manner 
+
+either you provide the sequence or take input from user like this
+
+x  = input('ennter sequence 1');
+
+then check out both sequences length and comapre them if they are equal or not 
+
+M = length(h)
+N = length(x)
+
+if M>N
+    L = M;
+    N = [h zeros(1:M-N)];
+elseif N>M 
+    L = N
+    x =[x zeros(1:N-M)];
+else
+    L=M;
+end
+
+for  circular convolution using function
+
+y = cconv(x,h,L)
+stem(y)
+
+
+
+-------------------------------------------------
+task 2 tha verify this method  by using fft 
+
+simply  take ffts of  the h and x
+X = fft(x) 
+H = fft(h)
+P = X .* H   usinng element wise multiplication
+
+Y = ifft(P) 
+
+now using real() function to avoid error
+stem(real(Y))
